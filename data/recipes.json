@@ -1,0 +1,47 @@
+[
+  {
+    "id": "3f1c2a9e-7b4d-4c1e-9a2f-5d8e6b7c0a11",
+    "name": "Omelette",
+    "cuisine": "French",
+    "difficulty": "easy",
+    "cookingTime": 10,
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "updatedAt": "2026-12-18T09:00:00.000Z"
+  },
+  {
+    "id": "a7b3d1e4-2c5f-4e8a-b910-6f4c3d2e1b22",
+    "name": "Plov",
+    "cuisine": "Central Asian",
+    "difficulty": "medium",
+    "cookingTime": 90,
+    "createdAt": "2026-12-18T12:30:00.000Z",
+    "updatedAt": "2026-12-19T08:15:00.000Z"
+  },
+  {
+    "id": "c9e4f2a1-8d3b-47c6-95e0-1a2b3c4d5e33",
+    "name": "Beshbarmak",
+    "cuisine": "Kazakh",
+    "difficulty": "hard",
+    "cookingTime": 150,
+    "createdAt": "2026-12-19T10:00:00.000Z",
+    "updatedAt": "2026-12-19T10:00:00.000Z"
+  },
+  {
+    "id": "e2d8a6b4-5f1c-49a3-87d2-4c5b6a7d8e44",
+    "name": "Greek Salad",
+    "cuisine": "Greek",
+    "difficulty": "easy",
+    "cookingTime": 15,
+    "createdAt": "2026-12-20T09:20:00.000Z",
+    "updatedAt": "2026-12-20T09:20:00.000Z"
+  },
+  {
+    "id": "f5a1c3e7-9b2d-44f8-a6c1-7e8f9a0b1c55",
+    "name": "Margherita Pizza",
+    "cuisine": "Italian",
+    "difficulty": "medium",
+    "cookingTime": 45,
+    "createdAt": "2026-12-20T14:10:00.000Z",
+    "updatedAt": "2026-12-20T15:00:00.000Z"
+  }
+]
