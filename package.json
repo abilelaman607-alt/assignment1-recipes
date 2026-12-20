@@ -1,0 +1,11 @@
+{
+  "name": "assignment1-nodejs-api",
+  "version": "1.0.0",
+  "description": "Pure Node.js JSON REST API (Web Technologies 2, Assignment 1)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {}
+}
