@@ -1,0 +1,229 @@
+{
+  "info": {
+    "name": "Assignment 1 - Recipes API",
+    "description": "Pure Node.js REST API (7 endpoints + 4 error cases)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "recipeId",
+      "value": "3f1c2a9e-7b4d-4c1e-9a2f-5d8e6b7c0a11",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. GET / - API Info",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": ["{{baseUrl}}"],
+          "path": [""]
+        }
+      }
+    },
+    {
+      "name": "2. GET /api/recipes - List Recipes (with optional filter)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/recipes?difficulty=easy",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "recipes"],
+          "query": [
+            {
+              "key": "difficulty",
+              "value": "easy"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. GET /api/recipes/:id - Get One Recipe",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/recipes/{{recipeId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "recipes", "{{recipeId}}"]
+        }
+      }
+    },
+    {
+      "name": "4. POST /api/recipes - Create Recipe (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ramen\",\n  \"cuisine\": \"Japanese\",\n  \"difficulty\": \"medium\",\n  \"cookingTime\": 40\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/recipes",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "recipes"]
+        }
+      }
+    },
+    {
+      "name": "5. PUT /api/recipes/:id - Replace Recipe (200)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Classic Omelette\",\n  \"cuisine\": \"French\",\n  \"difficulty\": \"easy\",\n  \"cookingTime\": 12\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/recipes/{{recipeId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "recipes", "{{recipeId}}"]
+        }
+      }
+    },
+    {
+      "name": "6. PATCH /api/recipes/:id - Partial Update (200)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"difficulty\": \"medium\",\n  \"cookingTime\": 20\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/recipes/{{recipeId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "recipes", "{{recipeId}}"]
+        }
+      }
+    },
+    {
+      "name": "7. DELETE /api/recipes/:id - Delete Recipe (204)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/recipes/{{recipeId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "recipes", "{{recipeId}}"]
+        }
+      }
+    },
+    {
+      "name": "8. Error - Invalid JSON (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"name\": \"Broken JSON\", ",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/recipes",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "recipes"]
+        }
+      }
+    },
+    {
+      "name": "9. Error - Validation Failed (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"difficulty\": \"impossible\",\n  \"cookingTime\": -10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/recipes",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "recipes"]
+        }
+      }
+    },
+    {
+      "name": "10. Error - Record Not Found (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/recipes/00000000-0000-0000-0000-000000000000",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "recipes", "00000000-0000-0000-0000-000000000000"]
+        }
+      }
+    },
+    {
+      "name": "11. Error - Method Not Allowed (405)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/recipes",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "recipes"]
+        }
+      }
+    }
+  ]
+}
